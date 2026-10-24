@@ -158,10 +158,9 @@ coverage/
 Run: `node --test test/slug.test.js`
 Expected: PASS 2 tests.
 
-- [ ] **Step 5: Inisialisasi repo dan commit**
+- [ ] **Step 5: Commit**
 
 ```bash
-git init
 git add package.json cordis.patch.yml .gitignore src/slug.js test/slug.test.js
 git commit -m "feat: scaffold package and filename utilities"
 ```

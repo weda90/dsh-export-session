@@ -158,15 +158,16 @@ prasyaratnya.
    (Windows) dan tetap sukses jika pembukaan gagal — teks hasil selalu memuat
    path absolut. Alternatif resmi (route `ctx.webServer` + setengah klien untuk
    `window.open`) ditunda ke v2 karena menuntut bundel klien. *Call saya.*
-10. **Manifest paket menyatakan `engines.dsh` dan dependensi `@deepseek-ai/*`
-    sebagai peer *dan* dev dependency**, supaya instance yang dipakai plugin
-    sama dengan host dan versi yang tidak cocok ditolak saat start.
-11. **Lapis data memakai jalur resmi: `ctx.sessionQuery` + flush sesi hidup,
-    bukan `snapshotEvents()`.** `Session.snapshotEvents()` ditandai deprecated
-    ("new calls are prohibited") di 0.2.1-rc.3. Konsekuensinya handler menjadi
-    async, meng-inject `sessionQuery`/`sessionPersistence`, dan mem-flush sesi
-    sebelum membaca log tersimpan. Ini juga satu-satunya jalur yang memungkinkan
-    ekspor sesi turunan dan attachment.
+10. **Plugin ditulis JavaScript murni tanpa dependensi runtime**, sehingga tidak
+    ada instance `@deepseek-ai/*` yang perlu dibagi; karenanya tidak ada
+    `peerDependencies` (paket `@deepseek-ai/*` tidak dipublikasikan ke npm).
+    Batas versi dinyatakan lewat `engines.dsh = ">=0.2.1-rc.3 <0.3.0"` supaya
+    bundle ditolak saat start pada host yang tidak cocok.
+11. **Lapis data memakai jalur resmi: `ctx.sessionQuery`** (sumber live-preferred
+    yang sudah mengambil snapshot sesi hidup), bukan `snapshotEvents()`.
+    `Session.snapshotEvents()` ditandai deprecated ("new calls are prohibited")
+    di 0.2.1-rc.3. Konsekuensinya handler menjadi async dan meng-inject
+    `sessionQuery`; attachment diambil lewat service `attachments`.
 12. **Event wajib yang tak dikenal tidak membatalkan ekspor secara buta.**
     Abort hanya untuk event *surface* tak dikenal (yang bisa mengubah pesan);
     tipe log-only yang dikenal tapi belum dipetakan (mis. `job/*`,
@@ -256,19 +257,20 @@ tidak membatalkan ekspor — ia ditandai di laporan, bukan dihilangkan diam-diam
   `desktop` (dan `web`) lewat `dsh plugin --profile desktop add ./`.
 - `apply(ctx)`: daftarkan command `export-html`; tidak ada listener yang
   mengubah sesi, tidak ada tool yang dilihat model. Service yang di-inject:
-  `commands`, `sessionQuery`, `sessionPersistence`, `attachments` (untuk gambar)
-  — dinyatakan eksplisit supaya Cordis menunggu service tersedia.
+  `commands` dan `sessionQuery`; service opsional diambil lewat
+  `ctx.get('sessions')` / `ctx.get('attachments')` agar profil tanpa attachment
+  store tetap bisa memuat plugin.
 - Alur: command handler (async) → session id dari `invocation.agent.session.id`
-  → flush sesi hidup → `ctx.sessionQuery.readSession(id)` (log lengkap,
-  tervalidasi replay, bekerja untuk sesi hidup maupun dingin) → temukan sesi
-  anak lewat `listSessions()` + `parentSession` secara transitif → baca tiap
-  anak → muat attachment yang dirujuk → bangun model dokumen (parser murni) →
-  render HTML (template murni + escaping) → tulis atomik → kembalikan teks
-  path → coba buka file.
-- Pemisahan modul: `session-reader` (event → IR), `analysis` (IR → peta teknik,
-  siklus, keputusan, sidik), `render` (IR → HTML string), `redact`, `slug`,
-  `open-file`, `plugin` (registrasi command). Semua kecuali `plugin` dan
-  `open-file` murni dan bisa diuji tanpa host.
+  → `ctx.sessionQuery.readSession(id)` (snapshot live-preferred, tervalidasi
+  replay) → temukan sesi anak lewat `traceSession(id)` → baca tiap anak → muat
+  attachment yang dirujuk → bangun model dokumen (parser murni) → render HTML
+  (template murni + escaping) → tulis atomik → kembalikan teks path → coba buka
+  file.
+- Pemisahan modul: `session-graph` (root + keturunan), `normalize` (event → IR),
+  `analyze` (IR → peta teknik, siklus, keputusan, kuis), `signature`, `render`
+  (IR → HTML string), `redact`, `slug`, `files` (tulis/buka/path), `plugin`
+  (registrasi command). Semua kecuali `plugin` dan `files` murni dan bisa diuji
+  tanpa host.
 - Karena plugin berjalan sebagai kode Host, penulisan memakai `node:fs` biasa
   dengan direktori `~/.dsh/exports`; jalur `--output` tetap divalidasi
   (absolut, tidak menimpa file sesi).
