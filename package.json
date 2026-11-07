@@ -1,0 +1,45 @@
+{
+  "name": "dsh-export-session",
+  "version": "0.1.0",
+  "description": "Export a DeepSeek Harness session to a single self-contained HTML transcript (evidence + tool calls).",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE",
+    "cordis.patch.yml"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.2.1-rc.3 <0.3.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "license": "MIT",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "session",
+    "export",
+    "html",
+    "transcript"
+  ],
+  "cordis": {
+    "inject": [
+      "commands",
+      "sessionQuery"
+    ]
+  }
+}

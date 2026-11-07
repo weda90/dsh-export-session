@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+*.log
+transcript-*.html
+gemini-code-*.html
+/tmp/
+
+# generated exports
+*.html
+!docs/**/*.html

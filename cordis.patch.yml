@@ -1,0 +1,5 @@
+# dsh-export-session bundle patch: mounts the /export-html command.
+# Requires `commands` and `sessionQuery` services provided by shipped bundles.
+- insert:
+    - id: export-session-html
+      name: dsh-export-session
