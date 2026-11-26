@@ -25,7 +25,7 @@ Docs live in `./docs` = separate git worktree, branch `docs-tickets`, docs only 
 4. Implement ONLY the issue Scope. Test first when cheap.
 5. Run Acceptance. Put a ≤10-line run log in the issue, including visible output examples for the user (humanize testing).
 6. Export the session with the tool's export command (e.g. `/export`) to `docs/sessions/<TID>-<slug>-session.html` (`<TID>-<slug>.md` only when the tool exports Markdown). The export is a terminal tool artifact: never hand-write or reconstruct it.
-7. Write the tutorial from `docs/templates/TEMPLATE-ldd-tutorial.md`, following the step order and copy-pasted command output of that session export.
+7. Write the tutorial from `docs/templates/TEMPLATE-lesson.md`, following the step order and copy-pasted command output of that session export.
 8. Show the diff summary and the exact commit plan: files, branch, message. Then **END THE TURN** and ask for approval. Call no git write command in this turn.
 9. Only after the user's next message explicitly approves: commit code and docs (session export + tutorial) separately, then set `status: review`.
 10. STOP. Tell the user what to try. Wait. Only after the user confirms: `done`.
@@ -52,7 +52,7 @@ Docs live in `./docs` = separate git worktree, branch `docs-tickets`, docs only 
   One package manager per ecosystem (the lockfile decides; never mix npm/yarn/pnpm, pip/uv/poetry).
   Allowed hand-writes (no CLI exists): tool-specific manifest fields (e.g. Node `dsh.*`, `exports`, `files`), config files (`cordis.patch.yml`, `.gitignore`), docs/issues/tutorials, and ecosystems without an add-dependency command (Maven/Gradle: edit the build file, then run it to resolve).
   Missing CLI (`command -v <tool>`) → report and stop; never fall back to hand-writing.
-- **Tutorial comes from the session:** the tutorial's steps, commands, and outputs are taken from the session export in `docs/sessions/`, never from memory.
+- **Tutorial comes from the session:** the tutorial's steps, commands, and outputs are taken from the session export in `docs/sessions/`, never from memory. Quoted commands and output must match that export verbatim — verify before handing over (`.opencode/skills/tutorial-from-session/scripts/verify.mjs` when present).
 - **Learner mode:** simple, readable code; name new concepts in the tutorial; no unrequested features or refactors.
 - **Config over constants:** no hard-coded paths, keys, endpoints.
 - **Humanize Testing (Mandatory):** Verifications must NOT rely solely on automated logic assertions (`PASS`, green checkmarks, exit code 0). Every test run and issue Run Log MUST include visible, human-interpretable proof demonstrating the ticket's actual purpose and end-user value (e.g. sample formatted Markdown excerpt, real file written to disk with size/path, pretty-printed JSON block with realistic dialogue, HTML rendering preview, or visible UI action). The user must be able to visually verify that the feature works as intended from a human perspective.
@@ -64,7 +64,7 @@ Docs live in `./docs` = separate git worktree, branch `docs-tickets`, docs only 
 - **Checklist on done:** when the user confirms `done`, check all items in the issue's **Acceptance** checklist (change `- [ ]` to `- [x]`), then commit the issue.
 
 ## Token budget
-Read only what's needed (`rg`, `head`, line ranges). Don't re-read what you just wrote. Replies ≤8 lines after an issue. Issues ≤30 lines, tutorials ≤60, research ≤40.
+Read only what's needed (`rg`, `head`, line ranges). Don't re-read what you just wrote. Replies ≤8 lines after an issue. Issues ≤30 lines, tutorials ≤220 lines (5–8 steps), research ≤40.
 
 ## Done =
 Output command runs · Acceptance checked · tests pass, lint clean · run log filled · session exported · tutorial written from session · docs and code committed separately · user confirmed.
