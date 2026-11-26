@@ -1,0 +1,244 @@
+/* ==========================================================================
+   session-export · colors & type
+   Canonical tokens for the self-contained HTML session export.
+
+   Two layers:
+     1. raw  — literal values lifted from docs/designs/template.html
+     2. semantic — roles the components consume (--surface-*, --text-*, --type-*)
+
+   Themes: light is the default. Dark applies when the OS asks for it, unless
+   the document pins data-theme="light". data-theme="dark" always wins.
+
+   Diffs are always shown on the light/dark paper, the terminal is always dark.
+   ========================================================================== */
+
+/* Vendored latin subsets (OFL). Fallbacks stay in the stack if loading fails. */
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/Newsreader-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/Newsreader-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/JetBrainsMono-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/JetBrainsMono-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: light;
+
+  /* ----- raw palette · light ------------------------------------------- */
+  --paper-1: #f2f4f7; /* page */
+  --paper-2: #e8ecf1; /* rail, cards, inputs */
+  --paper-3: #e3e8ee; /* hunk band, empty diff cell */
+  --ink-1: #1c2430; /* primary text */
+  --ink-2: #5d6b7c; /* meta, line numbers, captions */
+  --rule-1: #d3dae4; /* every border */
+  --accent-1: #2f54d6; /* focus, active nav */
+  --reasoning-1: #6a45e0; /* reasoning event */
+  --tool-1: #4a6a8a; /* tool action event */
+  --ok-1: #1f8a4c; /* diff tick, non-text success */
+  --ok-ink-1: #17703d; /* AA-safe success text (source: #1f8a4c, 3.97:1) */
+  --warn-1: #b7791f; /* terminal event */
+  --add-bg-1: #dcf2e3;
+  --add-ink-1: #12502a;
+  --del-bg-1: #fadfdf;
+  --del-ink-1: #7a1b1b;
+
+  /* ----- terminal palette · theme independent -------------------------- */
+  --term-bg: #0b1118;
+  --term-fg: #cfd8e3;
+  --term-cmd: #ffffff;
+  --term-ok: #6fd69a;
+  --term-err: #ff7b7b;
+  --term-warn: #f0c060;
+  --term-dim: #6f7f93;
+  --term-info: #7fb2ff;
+
+  /* ----- type families ------------------------------------------------- */
+  --font-reading: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-machine: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --weight-regular: 400;
+  --weight-semibold: 600;
+
+  /* ----- type scale ---------------------------------------------------- */
+  --size-title: 1.1rem; /* 17.6px */
+  --size-body: 17px;
+  --size-ui: 14px;
+  --size-meta: 13px;
+  --size-code: 13px;
+  --size-micro: 12px;
+
+  /* ----- spacing (2px base; named steps used by the source design) ------ */
+  --space-1: 0.15rem; /* 2.4 */
+  --space-2: 0.25rem; /* 4 */
+  --space-3: 0.3rem; /* 4.8 */
+  --space-4: 0.35rem; /* 5.6 */
+  --space-5: 0.4rem; /* 6.4 */
+  --space-6: 0.5rem; /* 8 */
+  --space-7: 0.6rem; /* 9.6 */
+  --space-8: 0.7rem; /* 11.2 */
+  --space-9: 0.8rem; /* 12.8 */
+  --space-10: 0.9rem; /* 14.4 */
+  --space-11: 1rem; /* 16 */
+  --space-12: 1.2rem; /* 19.2 */
+  --space-13: 1.25rem; /* 20 */
+  --space-14: 1.4rem; /* 22.4 */
+  --space-15: 1.5rem; /* 24 */
+  --space-16: 2rem; /* 32 */
+  --space-17: 4rem; /* 64 */
+
+  /* ----- radius & border ----------------------------------------------- */
+  --radius-1: 4px;
+  --radius-2: 6px;
+  --radius-3: 8px;
+  --radius-4: 10px;
+  --radius-5: 12px;
+  --radius-pill: 99px;
+  --border-1: 1px solid var(--border-subtle);
+  --focus-outline: 2px solid var(--accent-1);
+  --focus-offset: 2px;
+
+  /* ----- layout -------------------------------------------------------- */
+  --rail-width: 290px;
+  --rail-width-mobile: min(86vw, 320px);
+  --doc-max: 780px;
+  --topbar-height: 4.5rem; /* scroll-padding under the sticky bar */
+  --bp-mobile: 860px; /* mirror of the @media value; JS reads this token */
+  --scrim: 0 0 0 100vmax rgba(0, 0, 0, 0.4);
+  --z-topbar: 5;
+  --z-rail: 20;
+
+  /* ----- event ticks & diff anatomy ------------------------------------ */
+  --tick-width: 14px;
+  --tick-height: 5px;
+  --tick-gap: 3px;
+  --tick-radius: 2px;
+  --diff-gutter: 3.2em;
+  --diff-sign: 1.6em;
+  --diff-leading: 1.55;
+  --diff-code-pad: 1em;
+
+  /* ----- semantic · surface -------------------------------------------- */
+  --surface-page: var(--paper-1);
+  --surface-panel: var(--paper-2);
+  --surface-code: var(--paper-3);
+  --surface-terminal: var(--term-bg);
+  --surface-add: var(--add-bg-1);
+  --surface-delete: var(--del-bg-1);
+
+  /* ----- semantic · text ----------------------------------------------- */
+  --text-primary: var(--ink-1);
+  --text-secondary: var(--ink-2);
+  --text-add: var(--add-ink-1);
+  --text-delete: var(--del-ink-1);
+  --text-terminal: var(--term-fg);
+
+  /* ----- semantic · line ----------------------------------------------- */
+  --border-subtle: var(--rule-1);
+  --accent-action: var(--accent-1);
+
+  /* ----- semantic · events --------------------------------------------- */
+  --event-reasoning: var(--reasoning-1);
+  --event-tool: var(--tool-1);
+  --event-diff: var(--ok-1);
+  --event-terminal: var(--warn-1);
+  --status-ok: var(--ok-1);
+  --status-ok-text: var(--ok-ink-1);
+  --status-fail: var(--del-ink-1);
+
+  /* ----- semantic · type ----------------------------------------------- */
+  --type-title: var(--weight-semibold) var(--size-title) / 1.3
+    var(--font-reading);
+  --type-heading: var(--weight-semibold) var(--size-meta) / 1
+    var(--font-machine);
+  --type-body: var(--weight-regular) var(--size-body) / 1.6
+    var(--font-reading);
+  --type-body-strong: var(--weight-semibold) var(--size-body) / 1.6
+    var(--font-reading);
+  --type-ui: var(--weight-regular) var(--size-ui) / 1.45 var(--font-reading);
+  --type-ui-mono: var(--weight-regular) var(--size-ui) / 1.2
+    var(--font-machine);
+  --type-meta: var(--weight-regular) var(--size-meta) / 1.2
+    var(--font-machine);
+  --type-micro-strong: var(--weight-semibold) var(--size-micro) / 1
+    var(--font-machine);
+  --type-meta-strong: var(--weight-semibold) var(--size-meta) / 1
+    var(--font-machine);
+  --type-code: var(--weight-regular) var(--size-code) / var(--diff-leading)
+    var(--font-machine);
+  --type-micro: var(--weight-regular) var(--size-micro) / 1.2
+    var(--font-machine);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper-1: #0e141b;
+    --paper-2: #131b24;
+    --paper-3: #17212c;
+    --ink-1: #dbe3ee;
+    --ink-2: #8696aa;
+    --rule-1: #233040;
+    --accent-1: #86a2ff;
+    --reasoning-1: #a894ff;
+    --tool-1: #8fb0d0;
+    --ok-1: #6fd69a;
+    --ok-ink-1: #6fd69a;
+    --warn-1: #f0b44c;
+    --add-bg-1: #12301f;
+    --add-ink-1: #8ee3a6;
+    --del-bg-1: #3a1618;
+    --del-ink-1: #f2a0a0;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper-1: #0e141b;
+  --paper-2: #131b24;
+  --paper-3: #17212c;
+  --ink-1: #dbe3ee;
+  --ink-2: #8696aa;
+  --rule-1: #233040;
+  --accent-1: #86a2ff;
+  --reasoning-1: #a894ff;
+  --tool-1: #8fb0d0;
+  --ok-1: #6fd69a;
+  --ok-ink-1: #6fd69a;
+  --warn-1: #f0b44c;
+  --add-bg-1: #12301f;
+  --add-ink-1: #8ee3a6;
+  --del-bg-1: #3a1618;
+  --del-ink-1: #f2a0a0;
+}

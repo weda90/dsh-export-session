@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>session-export · foundations</title>
+    <link rel="stylesheet" href="../tokens/colors_and_type.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--surface-page);
+        color: var(--text-primary);
+        font: var(--type-body);
+      }
+      .wrap {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: var(--space-16) var(--space-13) var(--space-17);
+      }
+      header {
+        display: flex;
+        gap: var(--space-8);
+        align-items: flex-start;
+        justify-content: space-between;
+        border-bottom: var(--border-1);
+        padding-bottom: var(--space-11);
+        margin-bottom: var(--space-15);
+      }
+      h1 {
+        font: var(--type-title);
+        margin: 0 0 var(--space-2);
+      }
+      h2 {
+        font: var(--type-heading);
+        color: var(--text-secondary);
+        margin: var(--space-16) 0 var(--space-8);
+      }
+      p {
+        margin: 0;
+      }
+      .meta {
+        color: var(--text-secondary);
+        font: var(--type-meta);
+      }
+      a {
+        color: var(--accent-action);
+      }
+      .btn {
+        background: var(--surface-panel);
+        border: var(--border-1);
+        border-radius: var(--radius-3);
+        padding: var(--space-4) var(--space-9);
+        font: var(--type-meta);
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: var(--space-6);
+      }
+      .sw {
+        border: var(--border-1);
+        border-radius: var(--radius-3);
+        overflow: hidden;
+      }
+      .sw i {
+        display: block;
+        height: 52px;
+        border-bottom: var(--border-1);
+      }
+      .sw span {
+        display: block;
+        padding: var(--space-3) var(--space-5);
+        font: var(--type-micro);
+        color: var(--text-secondary);
+      }
+      .term-grid .sw i {
+        border-bottom-color: var(--term-bg);
+      }
+      .rows {
+        border-top: var(--border-1);
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 9rem minmax(0, 1fr);
+        gap: var(--space-9);
+        align-items: baseline;
+        padding: var(--space-6) 0;
+        border-bottom: var(--border-1);
+      }
+      .row b {
+        font: var(--type-micro);
+        color: var(--text-secondary);
+        font-weight: var(--weight-regular);
+      }
+      .demo-title {
+        font: var(--type-title);
+      }
+      .demo-body {
+        font: var(--type-body);
+      }
+      .demo-ui {
+        font: var(--type-ui);
+      }
+      .demo-meta {
+        font: var(--type-meta);
+      }
+      .demo-code {
+        font: var(--type-code);
+      }
+      .demo-micro {
+        font: var(--type-micro);
+      }
+      .spacing {
+        display: grid;
+        gap: var(--space-3);
+      }
+      .sp {
+        display: grid;
+        grid-template-columns: 5rem 1fr;
+        gap: var(--space-6);
+        align-items: center;
+        font: var(--type-micro);
+        color: var(--text-secondary);
+      }
+      .sp i {
+        display: block;
+        height: 8px;
+        background: var(--event-tool);
+        border-radius: var(--radius-1);
+      }
+      .radii {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-9);
+      }
+      .radius {
+        width: 88px;
+        height: 56px;
+        background: var(--surface-panel);
+        border: var(--border-1);
+        display: grid;
+        place-items: center;
+        font: var(--type-micro);
+        color: var(--text-secondary);
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-9);
+        font: var(--type-meta);
+      }
+      .legend span {
+        display: flex;
+        align-items: center;
+        gap: var(--space-6);
+      }
+      .legend i {
+        width: var(--tick-width);
+        height: var(--tick-height);
+        border-radius: var(--tick-radius);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font: var(--type-meta);
+      }
+      th,
+      td {
+        text-align: left;
+        padding: var(--space-5) var(--space-6);
+        border-bottom: var(--border-1);
+      }
+      th {
+        color: var(--text-secondary);
+        font-weight: var(--weight-regular);
+      }
+      .ok {
+        color: var(--status-ok-text);
+      }
+      .no {
+        color: var(--status-fail);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div>
+          <h1>session-export · foundations</h1>
+          <p class="meta">Token yang dipakai transkrip HTML. <a href="./index.html">Lihat layar</a>.</p>
+        </div>
+        <button class="btn" id="theme">Tema</button>
+      </header>
+
+      <h2>Warna · permukaan dan teks</h2>
+      <div class="grid">
+        <div class="sw"><i style="background: var(--surface-page)"></i><span>--surface-page</span></div>
+        <div class="sw"><i style="background: var(--surface-panel)"></i><span>--surface-panel</span></div>
+        <div class="sw"><i style="background: var(--surface-code)"></i><span>--surface-code</span></div>
+        <div class="sw"><i style="background: var(--surface-add)"></i><span>--surface-add</span></div>
+        <div class="sw"><i style="background: var(--surface-delete)"></i><span>--surface-delete</span></div>
+        <div class="sw"><i style="background: var(--text-primary)"></i><span>--text-primary</span></div>
+        <div class="sw"><i style="background: var(--text-secondary)"></i><span>--text-secondary</span></div>
+        <div class="sw"><i style="background: var(--border-subtle)"></i><span>--border-subtle</span></div>
+        <div class="sw"><i style="background: var(--accent-action)"></i><span>--accent-action</span></div>
+      </div>
+
+      <h2>Warna · jenis event</h2>
+      <div class="grid">
+        <div class="sw"><i style="background: var(--event-reasoning)"></i><span>reasoning</span></div>
+        <div class="sw"><i style="background: var(--event-tool)"></i><span>tool</span></div>
+        <div class="sw"><i style="background: var(--event-diff)"></i><span>diff</span></div>
+        <div class="sw"><i style="background: var(--event-terminal)"></i><span>terminal</span></div>
+        <div class="sw"><i style="background: var(--status-ok)"></i><span>status-ok</span></div>
+        <div class="sw"><i style="background: var(--status-fail)"></i><span>status-fail</span></div>
+      </div>
+
+      <h2>Warna · terminal (selalu gelap)</h2>
+      <div class="grid term-grid">
+        <div class="sw"><i style="background: var(--surface-terminal)"></i><span>--surface-terminal</span></div>
+        <div class="sw"><i style="background: var(--term-ok)"></i><span>.p / .g</span></div>
+        <div class="sw"><i style="background: var(--term-err)"></i><span>.r1</span></div>
+        <div class="sw"><i style="background: var(--term-warn)"></i><span>.y</span></div>
+        <div class="sw"><i style="background: var(--term-info)"></i><span>.b</span></div>
+        <div class="sw"><i style="background: var(--term-dim)"></i><span>.d</span></div>
+      </div>
+
+      <h2>Tipe</h2>
+      <div class="rows">
+        <div class="row"><b>--type-title</b><span class="demo-title">Tambah retry di http client</span></div>
+        <div class="row"><b>--type-body</b><span class="demo-body">Kegagalan sementara biasanya timeout atau 5xx.</span></div>
+        <div class="row"><b>--type-ui</b><span class="demo-ui">Request ke API sering gagal sementara.</span></div>
+        <div class="row"><b>--type-meta</b><span class="demo-meta">23 Nov 2026, 14:02 · 0,1 dtk</span></div>
+        <div class="row"><b>--type-code</b><span class="demo-code">let mut delay = Duration::from_millis(200);</span></div>
+        <div class="row"><b>--type-micro</b><span class="demo-micro">selesai · diterapkan · exit 101</span></div>
+      </div>
+
+      <h2>Spasi</h2>
+      <div class="spacing">
+        <div class="sp"><span>--space-2</span><i style="width: var(--space-2)"></i></div>
+        <div class="sp"><span>--space-6</span><i style="width: var(--space-6)"></i></div>
+        <div class="sp"><span>--space-9</span><i style="width: var(--space-9)"></i></div>
+        <div class="sp"><span>--space-11</span><i style="width: var(--space-11)"></i></div>
+        <div class="sp"><span>--space-13</span><i style="width: var(--space-13)"></i></div>
+        <div class="sp"><span>--space-15</span><i style="width: var(--space-15)"></i></div>
+        <div class="sp"><span>--space-16</span><i style="width: var(--space-16)"></i></div>
+        <div class="sp"><span>--space-17</span><i style="width: var(--space-17)"></i></div>
+      </div>
+
+      <h2>Radius</h2>
+      <div class="radii">
+        <div class="radius" style="border-radius: var(--radius-1)">4px</div>
+        <div class="radius" style="border-radius: var(--radius-2)">6px</div>
+        <div class="radius" style="border-radius: var(--radius-3)">8px</div>
+        <div class="radius" style="border-radius: var(--radius-4)">10px</div>
+        <div class="radius" style="border-radius: var(--radius-5)">12px</div>
+        <div class="radius" style="border-radius: var(--radius-pill)">pill</div>
+      </div>
+
+      <h2>Event tick</h2>
+      <div class="legend">
+        <span><i style="background: var(--event-reasoning)"></i>reasoning</span>
+        <span><i style="background: var(--event-tool)"></i>tool</span>
+        <span><i style="background: var(--event-diff)"></i>diff</span>
+        <span><i style="background: var(--event-terminal)"></i>terminal</span>
+      </div>
+
+      <h2>Kontras teks</h2>
+      <table>
+        <thead>
+          <tr><th>Pasangan</th><th>Rasio</th><th>AA 4,5:1</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>text-primary / page</td><td>14,18</td><td class="ok">lulus</td></tr>
+          <tr><td>text-secondary / panel</td><td>4,59</td><td class="ok">lulus</td></tr>
+          <tr><td>reasoning / panel</td><td>5,00</td><td class="ok">lulus</td></tr>
+          <tr><td>tool / panel</td><td>4,76</td><td class="ok">lulus</td></tr>
+          <tr><td>status-ok-text / panel</td><td>5,17</td><td class="ok">lulus</td></tr>
+          <tr><td>status-ok / page (tick only)</td><td>3,97</td><td class="no">bukan teks</td></tr>
+          <tr><td>diff add ink / add surface</td><td>8,09</td><td class="ok">lulus</td></tr>
+          <tr><td>diff delete ink / delete surface</td><td>8,34</td><td class="ok">lulus</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <script>
+      document.getElementById('theme').addEventListener('click', () => {
+        const root = document.documentElement;
+        const current = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        root.dataset.theme = current === 'dark' ? 'light' : 'dark';
+      });
+    </script>
+  </body>
+</html>

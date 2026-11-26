@@ -1,0 +1,29 @@
+{
+  "generated": "2026-11-26T01:20:45Z",
+  "sections": [
+    {
+      "id": "mockups",
+      "label": "Mockups",
+      "groups": []
+    },
+    {
+      "id": "design-systems",
+      "label": "Design Systems",
+      "groups": [
+        {
+          "slug": "session-export",
+          "files": [
+            {
+              "path": "design-systems/session-export/ui-kit-session-export/index.html",
+              "label": "Transcript screen"
+            },
+            {
+              "path": "design-systems/session-export/ui-kit-session-export/foundations.html",
+              "label": "Foundations"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
