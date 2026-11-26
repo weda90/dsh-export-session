@@ -1,0 +1,9 @@
+# cordis.patch.yml — Cordis loader patch entries for @weda90/dsh-session-export.
+# Top-level array of patch entries. Each entry uses `insert` (the only kind the
+# loader activates) to register the host bundle so DSH discovers the plugin on
+# boot and exposes its /api/session-export route.
+# `id` is the local row id; `name` is the package name resolved from node_modules.
+# The entry module is taken from package.json `dsh.bundle.main` (lib/index.js).
+- insert:
+    - id: dsh-session-export
+      name: '@weda90/dsh-session-export'

@@ -1,0 +1,24 @@
+{
+  "name": "@weda90/dsh-session-export",
+  "version": "0.1.0",
+  "description": "DSH plugin: export active session to HTML, Markdown, JSON via a UI button",
+  "license": "MIT",
+  "author": "Weda Dewa <weda.dewa@yahoo.co.id>",
+  "main": "lib/index.js",
+  "exports": {
+    ".": { "default": "./lib/index.js" },
+    "./client": { "default": "./lib/client.js" }
+  },
+  "type": "module",
+  "engines": { "dsh": ">=0.2.0" },
+  "dsh": {
+    "bundle": { "main": "lib/index.js", "patch": "./cordis.patch.yml" },
+    "client": { "platform": "web", "immediately": true }
+  },
+  "files": ["lib/**", "cordis.patch.yml"],
+  "scripts": {
+    "bundle:client": "node scripts/bundle-client.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test"
+  }
+}
