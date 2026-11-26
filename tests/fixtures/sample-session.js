@@ -283,6 +283,48 @@ export const sampleEvents = [
       },
     },
   },
+
+  // Assistant verifies the server by running it (terminal example)
+  {
+    seq: 16,
+    time: 1795568140000,
+    type: 'assistant/message',
+    data: {
+      turn: 5,
+      step: 1,
+      message: {
+        role: 'assistant',
+        content: [
+          {
+            type: 'text',
+            text: "Let me run the server to verify it works.",
+          },
+          {
+            type: 'tool-call',
+            name: 'bash',
+            input: { command: 'node server.js' },
+          },
+        ],
+      },
+    },
+  },
+
+  // Tool result for bash
+  {
+    seq: 17,
+    time: 1795568150000,
+    type: 'tool/result',
+    data: {
+      call: {
+        name: 'bash',
+        input: { command: 'node server.js' },
+      },
+      result: {
+        content: "Server running at http://localhost:3000/\n",
+        isError: false,
+      },
+    },
+  },
 ];
 
 export const sampleModelInfo = {

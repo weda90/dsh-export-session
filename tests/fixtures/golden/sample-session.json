@@ -1,0 +1,151 @@
+{
+  "exportedAt": "2026-11-26T06:01:26.573Z",
+  "messages": [
+    {
+      "blocks": [
+        {
+          "text": "Hello, can you help me create a simple Node.js HTTP server?",
+          "type": "text"
+        }
+      ],
+      "id": "msg-5",
+      "role": "user",
+      "timestamp": "2026-11-25T00:53:50.000Z"
+    },
+    {
+      "blocks": [
+        {
+          "text": "The user wants a simple Node.js HTTP server. I should provide a basic example using the built-in http module.",
+          "type": "reasoning"
+        },
+        {
+          "text": "Sure! Here's a simple Node.js HTTP server:",
+          "type": "text"
+        },
+        {
+          "input": {
+            "content": "const http = require('http');\n\nconst server = http.createServer((req, res) => {\n  res.writeHead(200, { 'Content-Type': 'text/plain' });\n  res.end('Hello World\\n');\n});\n\nserver.listen(3000, () => {\n  console.log('Server running at http://localhost:3000/');\n});\n",
+            "path": "server.js"
+          },
+          "name": "write_file",
+          "output": "File written successfully to server.js",
+          "status": "ok",
+          "type": "tool_call"
+        }
+      ],
+      "id": "msg-6",
+      "role": "assistant",
+      "timestamp": "2026-11-25T00:54:00.000Z"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Great! Now can you add a route for /health that returns JSON?",
+          "type": "text"
+        }
+      ],
+      "id": "msg-8",
+      "role": "user",
+      "timestamp": "2026-11-25T00:54:20.000Z"
+    },
+    {
+      "blocks": [
+        {
+          "text": "The user wants to add a /health route. I need to modify the server.js file to handle this route.",
+          "type": "reasoning"
+        },
+        {
+          "text": "I'll add a /health route that returns JSON.",
+          "type": "text"
+        },
+        {
+          "input": {
+            "newText": "const server = http.createServer((req, res) => {\n  if (req.url === '/health') {\n    res.writeHead(200, { 'Content-Type': 'application/json' });\n    res.end(JSON.stringify({ status: 'ok' }));\n    return;\n  }\n  res.writeHead(200, { 'Content-Type': 'text/plain' });\n  res.end('Hello World\\n');\n});",
+            "oldText": "const server = http.createServer((req, res) => {\n  res.writeHead(200, { 'Content-Type': 'text/plain' });\n  res.end('Hello World\\n');\n});",
+            "path": "server.js"
+          },
+          "name": "edit_file",
+          "output": "Error: oldText not found in file",
+          "status": "error",
+          "type": "tool_call"
+        }
+      ],
+      "id": "msg-9",
+      "role": "assistant",
+      "timestamp": "2026-11-25T00:54:30.000Z"
+    },
+    {
+      "blocks": [
+        {
+          "text": "The edit failed because the oldText didn't match exactly. Let me read the file first to get the exact content.",
+          "type": "reasoning"
+        },
+        {
+          "text": "The edit failed because the content didn't match exactly. Let me read the file first.",
+          "type": "text"
+        }
+      ],
+      "id": "msg-11",
+      "role": "assistant",
+      "timestamp": "2026-11-25T00:54:50.000Z"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Can you just show me the final code?",
+          "type": "text"
+        }
+      ],
+      "id": "msg-13",
+      "role": "user",
+      "timestamp": "2026-11-25T00:55:10.000Z"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Here's the complete server.js with the /health route:",
+          "type": "text"
+        },
+        {
+          "input": {
+            "path": "server.js"
+          },
+          "name": "read_file",
+          "output": "const http = require('http');\n\nconst server = http.createServer((req, res) => {\n  if (req.url === '/health') {\n    res.writeHead(200, { 'Content-Type': 'application/json' });\n    res.end(JSON.stringify({ status: 'ok' }));\n    return;\n  }\n  res.writeHead(200, { 'Content-Type': 'text/plain' });\n  res.end('Hello World\\n');\n});\n\nserver.listen(3000, () => {\n  console.log('Server running at http://localhost:3000/');\n});\n",
+          "status": "ok",
+          "type": "tool_call"
+        }
+      ],
+      "id": "msg-14",
+      "role": "assistant",
+      "timestamp": "2026-11-25T00:55:20.000Z"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Let me run the server to verify it works.",
+          "type": "text"
+        },
+        {
+          "input": {
+            "command": "node server.js"
+          },
+          "name": "bash",
+          "output": "Server running at http://localhost:3000/\n",
+          "status": "ok",
+          "type": "tool_call"
+        }
+      ],
+      "id": "msg-16",
+      "role": "assistant",
+      "timestamp": "2026-11-25T00:55:40.000Z"
+    }
+  ],
+  "schema": "dsh-session-export/1",
+  "session": {
+    "id": "session-1188c1ae-d4ce-42aa-8b3a-123456789012",
+    "model": "freellmapi/auto",
+    "title": "Test Session: Export Feature",
+    "workspace": "/home/user/project"
+  }
+}
