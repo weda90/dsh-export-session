@@ -34,7 +34,14 @@ Docs live in `./docs` = separate git worktree, branch `docs-tickets`, docs only 
 - Docs and code never share a branch. Docs path is the main checkout's `./docs`, not relative to a code worktree.
 - **Plan is frozen.** Don't add, split, reorder issues without asking.
 - **PLAN.md is plan-only.** No checklists/status there; status & acceptance live in the issue. PLAN.md = scope, interfaces, sequence.
-- **Terminal-generated first (see stack.md):** Anything a CLI or tool can generate — manifests/dependencies via the package CLI, scaffolding, formatter/lint fixes, session exports, file/checksum checks — MUST be produced by running that command, never typed by hand. If it genuinely cannot be generated (e.g. auth or environment blocker), state the reason in one line in the issue run log and continue.
+- **Terminal-generated first (see stack.md):** Detect the toolchain from the repo (manifest + lockfile) and use that CLI for everything it can produce. Never hand-write:
+  - project scaffold, dependencies, lockfiles → the ecosystem CLI (e.g. `pnpm`, `cargo`, `go mod`, `uv`, `composer`, `mvn`/`gradle`)
+  - generated artifacts (bundles, build output, codegen) → edit the source, then run the generator
+  - formatter/lint output, session exports, checksums → run the command
+  Put the exact generator command in the issue run log.
+  One package manager per ecosystem (the lockfile decides; never mix npm/yarn/pnpm, pip/uv/poetry).
+  Allowed hand-writes (no CLI exists): tool-specific manifest fields (e.g. Node `dsh.*`, `exports`, `files`), config files (`cordis.patch.yml`, `.gitignore`), docs/issues/tutorials, and ecosystems without an add-dependency command (Maven/Gradle: edit the build file, then run it to resolve).
+  Missing CLI (`command -v <tool>`) → report and stop; never fall back to hand-writing.
 - **Tutorial comes from the session:** the tutorial's steps, commands, and outputs are taken from the session export in `docs/sessions/`, never from memory.
 - **Learner mode:** simple, readable code; name new concepts in the tutorial; no unrequested features or refactors.
 - **Config over constants:** no hard-coded paths, keys, endpoints.
