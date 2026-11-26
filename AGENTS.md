@@ -26,14 +26,22 @@ Docs live in `./docs` = separate git worktree, branch `docs-tickets`, docs only 
 5. Run Acceptance. Put a ≤10-line run log in the issue, including visible output examples for the user (humanize testing).
 6. Export the session with the tool's export command (e.g. `/export`) to `docs/sessions/<TID>-<slug>-session.html` (`<TID>-<slug>.md` only when the tool exports Markdown). The export is a terminal tool artifact: never hand-write or reconstruct it.
 7. Write the tutorial from `docs/templates/TEMPLATE-ldd-tutorial.md`, following the step order and copy-pasted command output of that session export.
-8. Show a summary of changes and the commit plan, then ask the user for approval. Once approved, commit code and docs (session export + tutorial) separately. Set `status: review`.
-9. STOP. Tell the user what to try. Wait. Only after the user confirms: `done`.
-10. `done` → check all Acceptance items in the issue, commit the issue, then move to the next issue.
+8. Show the diff summary and the exact commit plan: files, branch, message. Then **END THE TURN** and ask for approval. Call no git write command in this turn.
+9. Only after the user's next message explicitly approves: commit code and docs (session export + tutorial) separately, then set `status: review`.
+10. STOP. Tell the user what to try. Wait. Only after the user confirms: `done`.
+11. `done` → check all Acceptance items in the issue, commit the issue (G1), then move to the next issue.
 
 ## Rules
-- **Confirm before commit (ABSOLUTE):** NEVER run `git commit` (code or docs) automatically without the user's explicit permission. Show the draft diff first, ask for approval, and commit only after the user allows it.
+- **Git gates (ABSOLUTE):** every git write command is gated. A gate is satisfied only by an explicit user message in this conversation approving that exact action. An earlier approval, a plan, a summary, or your own judgement never satisfies a gate.
+  - **G1 commit** (`git commit`, `git -C docs commit`): show the diff summary and message, end the turn, wait for approval.
+  - **G2 merge** (`git merge`): only after the user confirms `done` for that issue.
+  - **G3 push / tag** (`git push`, `git tag`): ask every time; `git push` is blocked by project config.
+  - **G4 work loss** (`git reset --hard`, `git stash`, `git branch -d`, `git worktree remove`): ask every time. Keep the `<TID>-<slug>` and `feat/*` branches.
+  - **G5 done**: change `status: done` only after the user says `done`.
+  These gates are also enforced in `opencode.jsonc` (`permissions`): commit/merge/tag/stash/branch-delete → `ask`, push/reset-hard → `deny`.
 - **Confirm tickets & plan:** Before creating or updating an issue or `docs/PLAN.md`, show the draft to the user for review and approval.
-- Docs and code never share a branch. Docs live only in the `./docs` worktree (branch `docs-tickets`); never commit docs from a code branch.
+- Docs and code never share a branch. Docs live only in the `./docs` worktree (branch `docs-tickets`); never commit docs from a code branch. Edit docs only through `git -C docs ...` (no docs path inside a code worktree).
+- **Bug loop:** `REPRODUCE → ISOLATE → FIX → VERIFY → DOCUMENT → COMMIT`. Cannot reproduce → stop and ask. Fix only the root cause, on branch `fix/<TID>-<slug>` from `feat/<TID>-<slug>` (never from `master`). Run all tests plus lint/typecheck before claiming the fix.
 - **Plan is frozen.** Don't add, split, or reorder issues without asking.
 - **`docs/PLAN.md` is the execution plan.** It holds scope, interfaces, sequence, and the status table. Root `PLAN.md` is design reference only (read-only). Status and acceptance evidence live in the issue; don't add checklists to `docs/PLAN.md` beyond the status table.
 - **Terminal-generated first (see stack.md):** Detect the toolchain from the repo (manifest + lockfile) and use that CLI for everything it can produce. Never hand-write:
@@ -52,7 +60,7 @@ Docs live in `./docs` = separate git worktree, branch `docs-tickets`, docs only 
 - **English only:** AGENTS.md, PLAN, issues, tutorials, research notes, code, tests, commit messages, and identifiers MUST be written in standard English. Use clear, concise technical English (imperative verbs, exact paths, unambiguous acceptance criteria). Only chat replies to the user may follow their language.
 - **Blocked:** ask max 1 question; otherwise state the assumption in one line and continue.
 - **Honesty:** report real output; say if a test fails or is skipped; never mark `done` without user confirmation.
-- **Merge after done:** after `done`, merge the branch into `master`. No per-issue code worktree needs cleanup. Keep the `<TID>-<slug>` branch in the repo (do not `git branch -d`) as history reference.
+- **Merge after done:** after `done` and the user's explicit approval (G2), merge the branch into `master`. No per-issue code worktree cleanup; keep the `<TID>-<slug>` branch as history (never `git branch -d`).
 - **Checklist on done:** when the user confirms `done`, check all items in the issue's **Acceptance** checklist (change `- [ ]` to `- [x]`), then commit the issue.
 
 ## Token budget
