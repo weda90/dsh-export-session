@@ -181,6 +181,133 @@ describe('normalize.js', () => {
     });
   });
 
+  describe('real DSH event structure', () => {
+    // Real DSH assistant messages store tool calls as { type, id, name, arguments }
+    // and tool/result events carry data.message.{toolCallId, content, isError}
+    // (not data.call / data.result).
+    test('merges tool results by callId and populates input/output from real DSH events', () => {
+      const callId = 'call-real-bash-001';
+      const events = [
+        {
+          seq: 10,
+          time: 1795568000000,
+          type: 'user/message',
+          data: { source: { kind: 'user' }, message: { content: 'Run the server' } },
+        },
+        {
+          seq: 11,
+          time: 1795568010000,
+          type: 'assistant/message',
+          data: {
+            turn: 1,
+            step: 1,
+            message: {
+              role: 'assistant',
+              content: [
+                { type: 'reasoning', text: 'I will run node server.js' },
+                { type: 'text', text: 'Running...' },
+                {
+                  type: 'tool-call',
+                  id: callId,
+                  name: 'bash',
+                  arguments: JSON.stringify({ command: 'node server.js' }),
+                },
+              ],
+            },
+          },
+        },
+        {
+          seq: 12,
+          time: 1795568020000,
+          type: 'tool/result',
+          data: {
+            turn: 1,
+            step: 1,
+            message: {
+              role: 'tool',
+              toolCallId: callId,
+              source: { kind: 'tool', callId },
+              content: [{ type: 'text', text: 'Server running at http://localhost:3000/\n' }],
+              isError: false,
+            },
+          },
+        },
+      ];
+
+      const model = normalize({
+        session: sampleSession,
+        title: sampleTitle,
+        events,
+        modelInfo: sampleModelInfo,
+      });
+
+      const assistant = model.messages.find((m) => m.role === 'assistant');
+      assert.ok(assistant, 'assistant message should exist');
+
+      const toolCall = assistant.blocks.find((b) => b.type === 'tool_call');
+      assert.ok(toolCall, 'tool_call block should exist');
+      // input should be parsed from arguments (real DSH)
+      assert.deepEqual(toolCall.input, { command: 'node server.js' });
+      // callId carried on the block for matching
+      assert.strictEqual(toolCall.callId, callId);
+      // output merged from tool/result content
+      assert.strictEqual(toolCall.output, 'Server running at http://localhost:3000/\n');
+      assert.strictEqual(toolCall.status, 'ok');
+
+      // tool messages are dropped after merge
+      const toolMsgs = model.messages.filter((m) => m.role === 'tool');
+      assert.strictEqual(toolMsgs.length, 0);
+    });
+
+    test('handles real DSH tool/result with error status', () => {
+      const callId = 'call-real-edit-002';
+      const events = [
+        {
+          seq: 1,
+          time: 1795568000000,
+          type: 'assistant/message',
+          data: {
+            message: {
+              content: [
+                {
+                  type: 'tool-call',
+                  id: callId,
+                  name: 'edit_file',
+                  arguments: JSON.stringify({ path: 'x.js', oldText: 'a', newText: 'b' }),
+                },
+              ],
+            },
+          },
+        },
+        {
+          seq: 2,
+          time: 1795568010000,
+          type: 'tool/result',
+          data: {
+            message: {
+              toolCallId: callId,
+              content: [{ type: 'text', text: 'Error: oldText not found' }],
+              isError: true,
+            },
+          },
+        },
+      ];
+
+      const model = normalize({
+        session: sampleSession,
+        title: sampleTitle,
+        events,
+        modelInfo: sampleModelInfo,
+      });
+
+      const assistant = model.messages.find((m) => m.role === 'assistant');
+      const toolCall = assistant.blocks.find((b) => b.type === 'tool_call');
+      assert.deepEqual(toolCall.input, { path: 'x.js', oldText: 'a', newText: 'b' });
+      assert.strictEqual(toolCall.output, 'Error: oldText not found');
+      assert.strictEqual(toolCall.status, 'error');
+    });
+  });
+
   describe('normalize (full pipeline)', () => {
     test('produces complete internal model matching dsh-session-export/1 schema', () => {
       const model = normalize({

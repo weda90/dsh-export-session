@@ -42,6 +42,7 @@ button,input{font:inherit;color:inherit}
 .meta{color:var(--mute);font-size:13px;margin:0 0 1.2rem}
 .rail h2{font:600 13px/1 var(--mono);color:var(--mute);margin:1.4rem 0 .5rem}
 .rail ul{list-style:none;margin:0;padding:0}
+.ol{max-height:44vh;overflow-y:auto;margin-bottom:.5rem;padding-right:.25rem;scrollbar-width:thin}
 .ol button{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;padding:.4rem .5rem;cursor:pointer;border-radius:0 6px 6px 0}
 .ol button:hover{background:var(--line)}
 .ol button[aria-current="true"]{border-left-color:var(--accent);background:var(--line)}
@@ -171,7 +172,18 @@ body.hide-think [data-ev=think],body.hide-tool [data-ev=tool],body.hide-diff [da
 <details class="think" data-ev="think"><summary>Reasoning</summary><p>The user wants a simple Node.js HTTP server. I should provide a basic example using the built-in http module.</p></details>
 <p class="say">Sure! Here&#039;s a simple Node.js HTTP server:</p>
 <section class="tool" data-ev="tool" data-name="write_file" data-status="ok">
-<header><span>✎</span><b>write_file</b><code>server.js</code><span class="sp"></span><span class="stat"></span><span class="view"></span><span class="st ok">ok</span></header>
+<header><span>📝</span><b>write_file</b><code>server.js</code><span class="sp"></span><span class="stat"></span><span class="view"></span><span class="st ok">ok</span></header>
+<pre class="term">const http = require(&#039;http&#039;);
+
+const server = http.createServer((req, res) =&gt; {
+  res.writeHead(200, { &#039;Content-Type&#039;: &#039;text/plain&#039; });
+  res.end(&#039;Hello World\n&#039;);
+});
+
+server.listen(3000, () =&gt; {
+  console.log(&#039;Server running at http://localhost:3000/&#039;);
+});
+</pre>
 </section>
 </article>
 <article class="turn" id="msg-8" data-label="Great! Now can you add a route for /health…">
@@ -181,7 +193,7 @@ body.hide-think [data-ev=think],body.hide-tool [data-ev=tool],body.hide-diff [da
 <details class="think" data-ev="think"><summary>Reasoning</summary><p>The user wants to add a /health route. I need to modify the server.js file to handle this route.</p></details>
 <p class="say">I&#039;ll add a /health route that returns JSON.</p>
 <section class="tool" data-ev="diff" data-name="edit_file" data-status="fail">
-<header><span>✎</span><b>edit_file</b><code>server.js</code><span class="sp"></span><span class="stat"></span><span class="view"></span><span class="st fail">error</span></header>
+<header><span>✏️</span><b>edit_file</b><code>server.js</code><span class="sp"></span><span class="stat"></span><span class="view"></span><span class="st fail">error</span></header>
 <pre class="diffsrc" data-file="server.js">@@ -1,1 +1,1 @@
 -const server = http.createServer((req, res) =&gt; {
 -  res.writeHead(200, { &#039;Content-Type&#039;: &#039;text/plain&#039; });
@@ -209,14 +221,30 @@ body.hide-think [data-ev=think],body.hide-tool [data-ev=tool],body.hide-diff [da
 <p class="say">Here&#039;s the complete server.js with the /health route:</p>
 <section class="tool" data-ev="tool" data-name="read_file" data-status="ok">
 <header><span>📖</span><b>read_file</b><code>server.js</code><span class="sp"></span><span class="stat"></span><span class="view"></span><span class="st ok">ok</span></header>
-<pre class="term" style="max-height:0;padding:0;margin:0"></pre>
+<pre class="term">const http = require(&#039;http&#039;);
+
+const server = http.createServer((req, res) =&gt; {
+  if (req.url === &#039;/health&#039;) {
+    res.writeHead(200, { &#039;Content-Type&#039;: &#039;application/json&#039; });
+    res.end(JSON.stringify({ status: &#039;ok&#039; }));
+    return;
+  }
+  res.writeHead(200, { &#039;Content-Type&#039;: &#039;text/plain&#039; });
+  res.end(&#039;Hello World\n&#039;);
+});
+
+server.listen(3000, () =&gt; {
+  console.log(&#039;Server running at http://localhost:3000/&#039;);
+});
+</pre>
 </section>
 </article>
 <article class="turn" id="msg-16" data-label="Let me run the server to verify it works.">
 <p class="say">Let me run the server to verify it works.</p>
 <section class="tool" data-ev="term" data-name="bash" data-status="ok">
-<header><span>⚙</span><b>bash</b><code>node server.js</code><span class="sp"></span><span class="stat"></span><span class="view"></span><button class="btn copy" data-cmd="node server.js">Copy</button><span class="st ok">ok</span></header>
-<pre class="term">Server running at http://localhost:3000/
+<header><span>▶</span><b>bash</b><code>node server.js</code><span class="sp"></span><span class="stat"></span><span class="view"></span><button class="btn copy" data-cmd="node server.js">Copy</button><span class="st ok">ok</span></header>
+<pre class="term"><span class="p">$ </span><span class="cmd">node server.js</span>
+Server running at http://localhost:3000/
 </pre>
 </section>
 </article>
