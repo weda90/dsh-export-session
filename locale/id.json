@@ -1,0 +1,12 @@
+{
+  "plugin.name": "@weda90/dsh-session-export",
+  "plugin.version": "0.1.0",
+  "ui.export.session": "Ekspor sesi",
+  "ui.exporting": "Mengekspor…",
+  "ui.aria.export": "Ekspor sesi",
+  "ui.format.html": "HTML",
+  "ui.format.markdown": "Markdown",
+  "ui.format.json": "JSON",
+  "ui.error.export.failed": "Ekspor gagal: {{error}}",
+  "ui.error.cross.origin": "Permintaan ekskop lintas asal tidak diizinkan"
+}

@@ -70,7 +70,7 @@ describe('normalize.js', () => {
       });
 
       const assistantMessages = model.messages.filter(m => m.role === 'assistant');
-      assert.strictEqual(assistantMessages.length, 4); // seq 6, 9, 11, 14
+      assert.strictEqual(assistantMessages.length, 5); // seq 6, 9, 11, 14, 16
 
       // First assistant message has reasoning, text, and tool_call
       const firstAssistant = assistantMessages[0];
@@ -95,8 +95,8 @@ describe('normalize.js', () => {
       });
 
       const toolMessages = model.messages.filter(m => m.role === 'tool');
-      // Should have tool messages for seq 7, 10, 15 (tool/result events)
-      assert.strictEqual(toolMessages.length, 3);
+      // Should have tool messages for seq 7, 10, 15, 17 (tool/result events)
+      assert.strictEqual(toolMessages.length, 4);
 
       // Check tool message structure
       const firstTool = toolMessages[0];
@@ -170,7 +170,7 @@ describe('normalize.js', () => {
 
       const mergedMessages = mergeToolResults(model.messages);
       const assistantMessages = mergedMessages.filter(m => m.role === 'assistant');
-      assert.strictEqual(assistantMessages.length, 4);
+      assert.strictEqual(assistantMessages.length, 5);
 
       // Third assistant message has no tool calls - should be preserved
       const thirdAssistant = assistantMessages[2];
@@ -372,7 +372,7 @@ describe('normalize.js', () => {
 
       // Assistant messages with merged tool results
       const assistantMessages = model.messages.filter(m => m.role === 'assistant');
-      assert.strictEqual(assistantMessages.length, 4);
+      assert.strictEqual(assistantMessages.length, 5); // seq 6, 9, 11, 14, 16
 
       // First assistant: reasoning + text + tool_call (merged)
       const firstAssistant = assistantMessages[0];
