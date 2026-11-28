@@ -1,0 +1,12 @@
+{
+  "plugin.name": "@weda90/dsh-session-export",
+  "plugin.version": "0.1.0",
+  "ui.export.session": "Export session",
+  "ui.exporting": "Exporting…",
+  "ui.aria.export": "Export session",
+  "ui.format.html": "HTML",
+  "ui.format.markdown": "Markdown",
+  "ui.format.json": "JSON",
+  "ui.error.export.failed": "Export failed: {{error}}",
+  "ui.error.cross.origin": "Cross-origin export requests are not allowed"
+}
